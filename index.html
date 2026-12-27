@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Peru Payment Partner conecta creadores internacionales con su comunidad en Perú.">
+<title>Peru Payment Partner</title>
+
+<style>
+:root {
+  --blue: #0757d9;
+  --dark: #073b9e;
+  --navy: #06275f;
+  --yellow: #f5df79;
+  --white: #ffffff;
+  --text: #102344;
+  --muted: #52637d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: #f7faff;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.wrap {
+  width: 92%;
+  max-width: 1160px;
+  margin: auto;
+}
+
+/* NAVEGACIÓN */
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  color: white;
+}
+
+.nav {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: var(--yellow);
+  color: var(--dark);
+  border-radius: 12px;
+  font-size: 23px;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a {
+  transition: color .2s;
+}
+
+nav a:hover {
+  color: var(--yellow);
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.lang, .menu {
+  background: #ffffff20;
+  color: white;
+  border: 1px solid #ffffff80;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.lang option {
+  color: var(--text);
+}
+
+.menu {
+  display: none;
+}
+
+/* PORTADA */
+
+.hero {
+  min-height: 690px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  background:
+    radial-gradient(
+      circle at 85% 25%,
+      #f5df7944,
+      transparent 30%
+    ),
+    linear-gradient(
+      120deg,
+      #063b9e,
+      #0757d9
+    );
+}
+
+.hero-inner {
+  max-width: 790px;
+  padding: 150px 0 115px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 10px 16px;
+  background: #ffffff20;
+  border: 1px solid #ffffff60;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(39px, 6.5vw, 74px);
+  line-height: 1.07;
+  letter-spacing: -2px;
+  margin: 25px 0;
+}
+
+h1 span {
+  color: var(--yellow);
+}
+
+.hero p {
+  max-width: 650px;
+  font-size: 19px;
+  line-height: 1.75;
+  color: #e5efff;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-weight: 800;
+  transition:
+    transform .25s,
+    box-shadow .25s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #001c4c30;
+}
+
+.primary {
+  background: var(--yellow);
+  color: var(--dark);
+}
+
+.secondary {
+  border: 1px solid white;
+  color: white;
+}
+
+/* ICONOS FLOTANTES */
+
+.float-icons {
+  position: absolute;
+  right: 7%;
+  bottom: 65px;
+  display: grid;
+  grid-template-columns: repeat(2, 70px);
+  gap: 15px;
+  transform: rotate(8deg);
+}
+
+.float-icon {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: white;
+  color: var(--blue);
+  font-size: 32px;
+  box-shadow: 0 12px 28px #002b7440;
+  animation: float 3.5s ease-in-out infinite;
+}
+
+.float-icon:nth-child(even) {
+  background: var(--yellow);
+}
+
+.float-icon:nth-child(2) {
+  animation-delay: -.8s;
+}
+
+.float-icon:nth-child(3) {
+  animation-delay: -1.6s;
+}
+
+.float-icon:nth-child(4) {
+  animation-delay: -2.4s;
+}
+
+@keyframes float {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -15px;
+  }
+}
+
+/* ICONOS DE REDES SOCIALES */
+
+.social-orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.social-badge {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  font-size: 46px;
+  font-weight: 900;
+  box-shadow: 0 15px 32px #001c4c55;
+  animation: drift 5s ease-in-out infinite;
+}
+
+.social-tiktok {
+  top: 24%;
+  right: 8%;
+  background: #10131c;
+  color: white;
+  text-shadow:
+    -3px -2px #28e6e6,
+    3px 2px #fe3c6b;
+  transform: rotate(-12deg);
+}
+
+.social-twitch {
+  top: 47%;
+  right: 17%;
+  background: #9146ff;
+  color: white;
+  font-size: 40px;
+  animation-delay: -1.7s;
+  transform: rotate(10deg);
+}
+
+.social-facebook {
+  top: 67%;
+  right: 4%;
+  background: #1877f2;
+  color: white;
+  font-size: 55px;
+  animation-delay: -3s;
+  transform: rotate(-8deg);
+}
+
+@keyframes drift {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -18px;
+  }
+}
+
+/* FRANJA INFORMATIVA */
+
+.stats {
+  background: var(--yellow);
+  color: var(--dark);
+  padding: 24px 0;
+}
+
+.stats-inner {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.stats strong {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 6px;
+}
+
+.stats span {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* SECCIONES */
+
+section:not(.hero) {
+  padding: 85px 0;
+}
+
+.section-head {
+  max-width: 800px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.kicker {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.2;
+  margin: 15px 0;
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.card, .step {
+  background: white;
+  border: 1px solid #e2eaf7;
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 10px 30px #163a7410;
+  transition:
+    transform .25s,
+    box-shadow .25s;
+}
+
+.card:hover, .step:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 35px #163a7420;
+}
+
+.card h3, .step h3 {
+  font-size: 22px;
+}
+
+.card p, .step p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.icon {
+  font-size: 36px;
+}
+
+/* CÓMO FUNCIONA */
+
+.how {
+  position: relative;
+  overflow: hidden;
+  background: #edf4ff;
+}
+
+.how > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.number {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--blue);
+}
+
+.step .icon {
+  margin: 20px 0;
+}
+
+/* DECORACIONES DISPERSAS */
+
+.small-socials {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+}
+
+.small-socials span {
+  position: absolute;
+  font-size: 60px;
+  font-weight: 900;
+  animation: drift 5s ease-in-out infinite;
+}
+
+.mini-tiktok {
+  left: 2%;
+  top: 22%;
+  color: #111;
+}
+
+.mini-facebook {
+  right: 2%;
+  top: 17%;
+  color: #1877f2;
+  animation-delay: -2s !important;
+}
+
+.mini-twitch {
+  right: 4%;
+  bottom: 8%;
+  color: #9146ff;
+  animation-delay: -3s !important;
+}
+
+/* CONTACTO */
+
+.contact {
+  color: white;
+  background:
+    linear-gradient(
+      120deg,
+      #063b9e,
+      #0757d9
+    );
+}
+
+.contact .kicker {
+  color: var(--yellow);
+}
+
+.contact .section-head p {
+  color: #e1ebff;
+}
+
+.contact-box {
+  max-width: 750px;
+  margin: auto;
+  padding: 38px;
+  text-align: center;
+  border: 1px solid #ffffff60;
+  border-radius: 22px;
+  background: #ffffff15;
+}
+
+.contact-box h3 {
+  font-size: 27px;
+}
+
+.contact-box p {
+  color: #e5efff;
+  line-height: 1.8;
+}
+
+.contact-box .btn {
+  margin-top: 12px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+  background: var(--navy);
+  color: #c6d8f5;
+  padding: 30px 0;
+  font-size: 13px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  line-height: 1.8;
+}
+
+/* ANIMACIÓN AL DESPLAZARSE */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity .7s,
+    transform .7s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ACCESIBILIDAD */
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+/* DISEÑO MÓVIL */
+
+@media(max-width:900px) {
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 4%;
+    right: 4%;
+    padding: 20px;
+    background: var(--dark);
+    border-radius: 15px;
+    flex-direction: column;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .grid, .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-inner {
+    padding-bottom: 180px;
+  }
+
+  .float-icons {
+    display: none;
+  }
+
+  .social-badge {
+    width: 52px;
+    height: 52px;
+    font-size: 35px;
+  }
+
+  .social-tiktok {
+    top: auto;
+    bottom: 72px;
+    right: 42%;
+  }
+
+  .social-twitch {
+    top: auto;
+    bottom: 35px;
+    right: 23%;
+    font-size: 30px;
+  }
+
+  .social-facebook {
+    top: auto;
+    bottom: 85px;
+    right: 5%;
+    font-size: 40px;
+  }
+}
+
+@media(max-width:600px) {
+
+  .brand {
+    font-size: 11px;
+  }
+
+  .logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .buttons .btn {
+    text-align: center;
+  }
+
+  .stats strong {
+    font-size: 19px;
+  }
+
+  .stats span {
+    font-size: 10px;
+  }
+
+  section:not(.hero) {
+    padding: 65px 0;
+  }
+
+  .contact-box {
+    padding: 25px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .float-icon,
+  .social-badge,
+  .small-socials span {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap nav">
+
+    <a class="brand" href="#home">
+      <span class="logo">P</span>
+      PERU PAYMENT PARTNER
+    </a>
+
+    <nav id="mainNav">
+      <a href="#about" data-i="navAbout">Quiénes somos</a>
+      <a href="#services" data-i="navServices">Cómo funciona</a>
+      <a href="#contact" data-i="navContact">Contacto</a>
+    </nav>
+
+    <div class="header-actions">
+
+      <select class="lang" id="language" aria-label="Seleccionar idioma">
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+        <option value="ru">RU</option>
+        <option value="de">DE</option>
+        <option value="pt">PT</option>
+      </select>
+
+      <button
+        class="menu"
+        id="menuToggle"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false">
+        ☰
+      </button>
+
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+<!-- PORTADA -->
+
+<section class="hero" id="home">
+
+  <div class="wrap">
+
+    <div class="hero-inner">
+
+      <div class="eyebrow" data-i="eyebrow">
+        CONECTAMOS CREADORES CON PERÚ
+      </div>
+
+      <h1 data-html="heroTitle">
+        TU COMUNIDAD EN PERÚ.<br>
+        <span>SU APOYO, SIN FRONTERAS.</span>
+      </h1>
+
+      <p data-i="heroText">
+        ¿Eres streamer, TikToker o creador de contenido
+        y tienes seguidores en Perú?
+
+        Facilitamos que tu comunidad pueda apoyarte
+        mediante medios de pago locales y coordinamos
+        la transferencia internacional de los fondos.
+      </p>
+
+      <div class="buttons">
+
+        <a href="#contact" class="btn primary" data-i="heroButton">
+          Quiero colaborar →
+        </a>
+
+        <a href="#about" class="btn secondary" data-i="moreButton">
+          Conócenos
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ICONOS DE PLATAFORMAS -->
+
+  <div class="social-orbit" aria-hidden="true">
+
+    <span class="social-badge social-tiktok">♪</span>
+
+    <span class="social-badge social-twitch">▣</span>
+
+    <span class="social-badge social-facebook">f</span>
+
+  </div>
+
+  <!-- INTERACCIONES ANIMADAS -->
+
+  <div class="float-icons" aria-hidden="true">
+
+    <div class="float-icon">♥</div>
+    <div class="float-icon">👍</div>
+    <div class="float-icon">💬</div>
+    <div class="float-icon">🪙</div>
+
+  </div>
+
+</section>
+
+<!-- FRANJA INFORMATIVA -->
+
+<div class="stats">
+
+  <div class="wrap stats-inner">
+
+    <div>
+      <strong>♥ 👍 💬</strong>
+      <span data-i="stat1">Apoyo de tu comunidad</span>
+    </div>
+
+    <div>
+      <strong>📍 PERÚ</strong>
+      <span data-i="stat2">Medios de pago locales</span>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- QUIÉNES SOMOS -->
+
+<section id="about">
+
+  <div class="wrap">
+
+    <div class="section-head reveal">
+
+      <div class="kicker" data-i="aboutKicker">
+        01 / QUIÉNES SOMOS
+      </div>
+
+      <h2 data-i="aboutTitle">
+        Conectamos creadores internacionales
+        con su comunidad en Perú.
+      </h2>
+
+      <p data-i="aboutIntro">
+        Somos una startup peruana que ayuda a creadores
+        de contenido de distintas partes del mundo
+        a recibir donaciones de sus seguidores
+        y colaboradores en Perú, a través de medios
+        de pago locales.
+
+        Nuestro objetivo es facilitar esta conexión
+        mediante un proceso sencillo, organizado
+        y transparente.
+      </p>
+
+    </div>
+
+    <div class="grid">
+
+      <article class="card reveal">
+
+        <div class="icon">🌎</div>
+
+        <h3 data-i="card1Title">
+          Conexión internacional
+        </h3>
+
+        <p data-i="card1Text">
+          Trabajamos con streamers, TikTokers
+          e influencers que tienen seguidores
+          en Perú y buscan una forma sencilla
+          de recibir el apoyo de su comunidad.
+        </p>
+
+      </article>
+
+      <article class="card reveal">
+
+        <div class="icon">💙</div>
+
+        <h3 data-i="card2Title">
+          Cercanía y transparencia
+        </h3>
+
+        <p data-i="card2Text">
+          Priorizamos la comunicación clara,
+          el registro de las donaciones
+          y la información ordenada
+          sobre cada operación.
+        </p>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CÓMO FUNCIONA -->
+
+<section class="how" id="services">
+
+  <div class="small-socials" aria-hidden="true">
+    <span class="mini-tiktok">♪</span>
+    <span class="mini-facebook">f</span>
+    <span class="mini-twitch">▣</span>
+  </div>
+
+  <div class="wrap">
+
+    <div class="section-head reveal">
+
+      <div class="kicker" data-i="servicesKicker">
+        02 / CÓMO FUNCIONA
+      </div>
+
+      <h2 data-i="servicesTitle">
+        De tus transmisiones a tu cuenta,
+        en 3 sencillos pasos.
+      </h2>
+
+      <p data-i="servicesIntro">
+        Tú creas contenido y conectas con tu audiencia.
+        Nosotros facilitamos la recepción de donaciones
+        mediante medios de pago locales en Perú
+        y coordinamos su transferencia internacional.
+      </p>
+
+    </div>
+
+    <div class="steps">
+
+      <!-- PASO 1 -->
+
+      <article class="step reveal">
+
+        <div class="number">PASO 01</div>
+
+        <div class="icon">📱</div>
+
+        <h3 data-i="step1Title">
+          Realiza tus LIVE
+        </h3>
+
+        <p data-i="step1Text">
+          Realiza tus transmisiones en vivo y comparte
+          nuestro identificador de pago con tu audiencia,
+          para que tus seguidores en Perú puedan apoyarte
+          mediante medios de pago locales.
+        </p>
+
+      </article>
+
+      <!-- PASO 2 -->
+
+      <article class="step reveal">
+
+        <div class="number">PASO 02</div>
+
+        <div class="icon">💛</div>
+
+        <h3 data-i="step2Title">
+          Recibimos tus donaciones
+        </h3>
+
+        <p data-i="step2Text">
+          Tus seguidores y colaboradores realizan
+          sus donaciones utilizando los medios
+          de pago locales que ponemos a su disposición.
+
+          Nosotros recibimos y registramos
+          sus aportaciones.
+        </p>
+
+      </article>
+
+      <!-- PASO 3 -->
+
+      <article class="step reveal">
+
+        <div class="number">PASO 03</div>
+
+        <div class="icon">🌎</div>
+
+        <h3 data-i="step3Title">
+          Te transferimos los fondos
+        </h3>
+
+        <p data-i="step3Text">
+          Consolidamos las donaciones recibidas
+          y coordinamos su transferencia internacional
+          mediante el método previamente acordado
+          contigo, descontando la comisión
+          de servicio pactada.
+        </p>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section class="contact" id="contact">
+
+  <div class="wrap">
+
+    <div class="section-head reveal">
+
+      <div class="kicker" data-i="contactKicker">
+        03 / HABLEMOS
+      </div>
+
+      <h2 data-i="contactTitle">
+        ¿Tienes una comunidad en Perú?
+      </h2>
+
+      <p data-i="contactIntro">
+        Queremos conocer tu proyecto y explorar
+        una posible colaboración contigo.
+      </p>
+
+    </div>
+
+    <div class="contact-box reveal">
+
+      <h3 data-i="contactPanelTitle">
+        ¡Conectemos!
+      </h3>
+
+      <p data-i="contactPanelText">
+        Cuéntanos sobre tu proyecto y deja tus datos
+        en nuestro formulario de contacto.
+      </p>
+
+      <a
+        href="https://forms.gle/kcXgVUpD88r6fkHf8"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn primary"
+        data-i="contactButton">
+        Contáctanos →
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="wrap footer">
+
+    <div>
+      <strong>PERU PAYMENT PARTNER</strong><br>
+      <span data-i="footerLine">
+        Conectando creadores internacionales con Perú.
+      </span>
+    </div>
+
+    <div>
+      © <span id="year"></span> Peru Payment Partner
+    </div>
+
+  </div>
+
+</footer>
+
+<script>
+
+/* TRADUCCIONES */
+
+const translations = {
+
+es: {
+  navAbout: "Quiénes somos",
+  navServices: "Cómo funciona",
+  navContact: "Contacto",
+
+  eyebrow: "Conectamos creadores con Perú",
+
+  heroTitle:
+    'TU COMUNIDAD EN PERÚ.<br><span>SU APOYO, SIN FRONTERAS.</span>',
+
+  heroText:
+    "¿Eres streamer, TikToker o creador de contenido y tienes seguidores en Perú? Facilitamos que tu comunidad pueda apoyarte mediante medios de pago locales y coordinamos la transferencia internacional de los fondos.",
+
+  heroButton: "Quiero colaborar →",
+  moreButton: "Conócenos",
+
+  stat1: "Apoyo de tu comunidad",
+  stat2: "Medios de pago locales",
+
+  aboutKicker: "01 / Quiénes somos",
+
+  aboutTitle:
+    "Conectamos creadores internacionales con su comunidad en Perú.",
+
+  aboutIntro:
+    "Somos una startup peruana que ayuda a creadores de contenido de distintas partes del mundo a recibir donaciones de sus seguidores y colaboradores en Perú, a través de medios de pago locales. Nuestro objetivo es facilitar esta conexión mediante un proceso sencillo, organizado y transparente.",
+
+  card1Title: "Conexión internacional",
+
+  card1Text:
+    "Trabajamos con streamers, TikTokers e influencers que tienen seguidores en Perú y buscan una forma sencilla de recibir el apoyo de su comunidad.",
+
+  card2Title: "Cercanía y transparencia",
+
+  card2Text:
+    "Priorizamos la comunicación clara, el registro de las donaciones y la información ordenada sobre cada operación.",
+
+  servicesKicker: "02 / Cómo funciona",
+
+  servicesTitle:
+    "De tus transmisiones a tu cuenta, en 3 sencillos pasos.",
+
+  servicesIntro:
+    "Tú creas contenido y conectas con tu audiencia. Nosotros facilitamos la recepción de donaciones mediante medios de pago locales en Perú y coordinamos su transferencia internacional.",
+
+  step1Title: "Realiza tus LIVE",
+
+  step1Text:
+    "Realiza tus transmisiones en vivo y comparte nuestro identificador de pago con tu audiencia, para que tus seguidores en Perú puedan apoyarte mediante medios de pago locales.",
+
+  step2Title: "Recibimos tus donaciones",
+
+  step2Text:
+    "Tus seguidores y colaboradores realizan sus donaciones utilizando los medios de pago locales que ponemos a su disposición. Nosotros recibimos y registramos sus aportaciones.",
+
+  step3Title: "Te transferimos los fondos",
+
+  step3Text:
+    "Consolidamos las donaciones recibidas y coordinamos su transferencia internacional mediante el método previamente acordado contigo, descontando la comisión de servicio pactada.",
+
+  contactKicker: "03 / Hablemos",
+
+  contactTitle: "¿Tienes una comunidad en Perú?",
+
+  contactIntro:
+    "Queremos conocer tu proyecto y explorar una posible colaboración contigo.",
+
+  contactPanelTitle: "¡Conectemos!",
+
+  contactPanelText:
+    "Cuéntanos sobre tu proyecto y deja tus datos en nuestro formulario de contacto.",
+
+  contactButton: "Contáctanos →",
+
+  footerLine:
+    "Conectando creadores internacionales con Perú."
+},
+
+en: {
+  navAbout: "About us",
+  navServices: "How it works",
+  navContact: "Contact",
+
+  eyebrow: "Connecting creators with Peru",
+
+  heroTitle:
+    'YOUR COMMUNITY IN PERU.<br><span>SUPPORT WITHOUT BORDERS.</span>',
+
+  heroText:
+    "Are you a streamer, TikToker or content creator with followers in Peru? We help your community support you through local payment methods and coordinate international fund transfers.",
+
+  heroButton: "Partner with us →",
+  moreButton: "About us",
+
+  stat1: "Community support",
+  stat2: "Local payment methods",
+
+  aboutKicker: "01 / About us",
+
+  aboutTitle:
+    "Connecting international creators with their community in Peru.",
+
+  aboutIntro:
+    "We are a Peruvian startup helping content creators from around the world receive donations from their followers and supporters in Peru through local payment methods. Our goal is to make this connection simple, organized and transparent.",
+
+  card1Title: "International connection",
+
+  card1Text:
+    "We work with streamers, TikTokers and influencers who have followers in Peru and want an easy way to receive support from their community.",
+
+  card2Title: "Trust and transparency",
+
+  card2Text:
+    "We prioritize clear communication, donation records and organized transaction information.",
+
+  servicesKicker: "02 / How it works",
+
+  servicesTitle:
+    "From your livestreams to your account in 3 simple steps.",
+
+  servicesIntro:
+    "You create content and connect with your audience. We facilitate donations through local payment methods in Peru and coordinate international transfers.",
+
+  step1Title: "Go LIVE",
+
+  step1Text:
+    "Go live and share our payment identifier with your audience so your followers in Peru can support you through local payment methods.",
+
+  step2Title: "We receive your donations",
+
+  step2Text:
+    "Your followers and supporters donate through the local payment methods we provide. We receive and record their contributions.",
+
+  step3Title: "We transfer your funds",
+
+  step3Text:
+    "We consolidate the donations received and coordinate an international transfer using the method previously agreed with you, after deducting the agreed service fee.",
+
+  contactKicker: "03 / Get in touch",
+
+  contactTitle: "Do you have a community in Peru?",
+
+  contactIntro:
+    "We would love to learn about your project and explore a possible collaboration.",
+
+  contactPanelTitle: "Let's connect!",
+
+  contactPanelText:
+    "Tell us about your project and share your details through our contact form.",
+
+  contactButton: "Contact us →",
+
+  footerLine:
+    "Connecting international creators with Peru."
+},
+
+ru: {
+  navAbout: "О нас",
+  navServices: "Как это работает",
+  navContact: "Контакты",
+
+  eyebrow: "Соединяем авторов контента с Перу",
+
+  heroTitle:
+    'ТВОЯ АУДИТОРИЯ В ПЕРУ.<br><span>ПОДДЕРЖКА БЕЗ ГРАНИЦ.</span>',
+
+  heroText:
+    "Ты создаёшь контент и у тебя есть подписчики в Перу? Мы помогаем получать их поддержку через местные способы оплаты и координируем международные переводы.",
+
+  heroButton: "Сотрудничать →",
+  moreButton: "О нас",
+
+  stat1: "Поддержка аудитории",
+  stat2: "Местные способы оплаты",
+
+  aboutKicker: "01 / О нас",
+
+  aboutTitle:
+    "Соединяем международных авторов контента с их аудиторией в Перу.",
+
+  aboutIntro:
+    "Мы — перуанский стартап, который помогает авторам контента со всего мира получать донаты от подписчиков и сторонников в Перу через местные способы оплаты. Наша цель — сделать этот процесс простым, организованным и прозрачным.",
+
+  card1Title: "Международное сотрудничество",
+
+  card1Text:
+    "Мы работаем со стримерами, TikTok-блогерами и инфлюенсерами, у которых есть аудитория в Перу.",
+
+  card2Title: "Доверие и прозрачность",
+
+  card2Text:
+    "Мы уделяем внимание понятной коммуникации, учёту донатов и информации об операциях.",
+
+  servicesKicker: "02 / Как это работает",
+
+  servicesTitle:
+    "От прямого эфира до твоего счёта за 3 простых шага.",
+
+  servicesIntro:
+    "Ты создаёшь контент и общаешься с аудиторией. Мы помогаем принимать донаты через местные способы оплаты в Перу и координируем международные переводы.",
+
+  step1Title: "Проводи прямые эфиры",
+
+  step1Text:
+    "Проводи прямые эфиры и показывай наш платёжный идентификатор своей аудитории, чтобы подписчики в Перу могли отправлять донаты.",
+
+  step2Title: "Мы получаем донаты",
+
+  step2Text:
+    "Твои подписчики и сторонники отправляют донаты через предоставленные нами местные способы оплаты. Мы получаем и регистрируем поступления.",
+
+  step3Title: "Мы переводим тебе средства",
+
+  step3Text:
+    "Мы объединяем полученные донаты и координируем международный перевод согласованным с тобой способом за вычетом заранее согласованной комиссии.",
+
+  contactKicker: "03 / Контакты",
+
+  contactTitle: "У тебя есть аудитория в Перу?",
+
+  contactIntro:
+    "Мы хотим узнать о твоём проекте и обсудить возможное сотрудничество.",
+
+  contactPanelTitle: "Давай сотрудничать!",
+
+  contactPanelText:
+    "Расскажи о своём проекте и оставь контактные данные через нашу форму.",
+
+  contactButton: "Связаться →",
+
+  footerLine:
+    "Соединяем международных авторов контента с Перу."
+},
+
+de: {
+  navAbout: "Über uns",
+  navServices: "So funktioniert es",
+  navContact: "Kontakt",
+
+  eyebrow: "Wir verbinden Creator mit Peru",
+
+  heroTitle:
+    'DEINE COMMUNITY IN PERU.<br><span>UNTERSTÜTZUNG OHNE GRENZEN.</span>',
+
+  heroText:
+    "Du bist Streamer, TikToker oder Content-Creator und hast Follower in Peru? Wir ermöglichen Unterstützung über lokale Zahlungsmethoden und koordinieren internationale Überweisungen.",
+
+  heroButton: "Zusammenarbeiten →",
+  moreButton: "Über uns",
+
+  stat1: "Community-Unterstützung",
+  stat2: "Lokale Zahlungsmethoden",
+
+  aboutKicker: "01 / Über uns",
+
+  aboutTitle:
+    "Wir verbinden internationale Creator mit ihrer Community in Peru.",
+
+  aboutIntro:
+    "Wir sind ein peruanisches Startup, das Content-Creatorn aus aller Welt hilft, Spenden von ihren Followern und Unterstützern in Peru über lokale Zahlungsmethoden zu erhalten. Unser Ziel ist ein einfacher, organisierter und transparenter Ablauf.",
+
+  card1Title: "Internationale Verbindung",
+
+  card1Text:
+    "Wir arbeiten mit Streamern, TikTok-Creatorn und Influencern, die Follower in Peru haben und Unterstützung von ihrer Community erhalten möchten.",
+
+  card2Title: "Vertrauen und Transparenz",
+
+  card2Text:
+    "Wir legen Wert auf klare Kommunikation, die Erfassung von Spenden und übersichtliche Informationen zu jeder Transaktion.",
+
+  servicesKicker: "02 / So funktioniert es",
+
+  servicesTitle:
+    "Von deinem Livestream auf dein Konto in 3 einfachen Schritten.",
+
+  servicesIntro:
+    "Du erstellst Inhalte und verbindest dich mit deiner Community. Wir ermöglichen Spenden über lokale Zahlungsmethoden in Peru und koordinieren internationale Überweisungen.",
+
+  step1Title: "Starte deinen Livestream",
+
+  step1Text:
+    "Starte deinen Livestream und teile unsere Zahlungskennung mit deiner Community, damit deine Follower in Peru dich über lokale Zahlungsmethoden unterstützen können.",
+
+  step2Title: "Wir erhalten deine Spenden",
+
+  step2Text:
+    "Deine Follower und Unterstützer spenden über die von uns bereitgestellten lokalen Zahlungsmethoden. Wir empfangen und erfassen die Beiträge.",
+
+  step3Title: "Wir überweisen dir die Gelder",
+
+  step3Text:
+    "Wir fassen die erhaltenen Spenden zusammen und koordinieren eine internationale Überweisung über die zuvor vereinbarte Methode, abzüglich der vereinbarten Servicegebühr.",
+
+  contactKicker: "03 / Kontakt",
+
+  contactTitle: "Hast du eine Community in Peru?",
+
+  contactIntro:
+    "Wir möchten dein Projekt kennenlernen und eine mögliche Zusammenarbeit besprechen.",
+
+  contactPanelTitle: "Lass uns sprechen!",
+
+  contactPanelText:
+    "Erzähle uns von deinem Projekt über unser Kontaktformular.",
+
+  contactButton: "Kontakt aufnehmen →",
+
+  footerLine:
+    "Wir verbinden internationale Creator mit Peru."
+},
+
+pt: {
+  navAbout: "Quem somos",
+  navServices: "Como funciona",
+  navContact: "Contato",
+
+  eyebrow: "Conectamos criadores ao Peru",
+
+  heroTitle:
+    'SUA COMUNIDADE NO PERU.<br><span>APOIO SEM FRONTEIRAS.</span>',
+
+  heroText:
+    "Você é streamer, TikToker ou criador de conteúdo e tem seguidores no Peru? Facilitamos o apoio da sua comunidade por meios de pagamento locais e coordenamos transferências internacionais.",
+
+  heroButton: "Quero colaborar →",
+  moreButton: "Conheça-nos",
+
+  stat1: "Apoio da comunidade",
+  stat2: "Meios de pagamento locais",
+
+  aboutKicker: "01 / Quem somos",
+
+  aboutTitle:
+    "Conectamos criadores internacionais com sua comunidade no Peru.",
+
+  aboutIntro:
+    "Somos uma startup peruana que ajuda criadores de conteúdo de diferentes partes do mundo a receber doações de seus seguidores e apoiadores no Peru por meio de pagamentos locais. Nosso objetivo é facilitar essa conexão com um processo simples, organizado e transparente.",
+
+  card1Title: "Conexão internacional",
+
+  card1Text:
+    "Trabalhamos com streamers, TikTokers e influenciadores que têm seguidores no Peru e buscam uma maneira simples de receber o apoio da sua comunidade.",
+
+  card2Title: "Confiança e transparência",
+
+  card2Text:
+    "Priorizamos a comunicação clara, o registro das doações e informações organizadas sobre cada operação.",
+
+  servicesKicker: "02 / Como funciona",
+
+  servicesTitle:
+    "Das suas transmissões à sua conta em 3 passos simples.",
+
+  servicesIntro:
+    "Você cria conteúdo e se conecta com seu público. Nós facilitamos o recebimento de doações por meios de pagamento locais no Peru e coordenamos transferências internacionais.",
+
+  step1Title: "Faça suas LIVES",
+
+  step1Text:
+    "Faça suas transmissões ao vivo e compartilhe nosso identificador de pagamento com seu público para que seus seguidores no Peru possam apoiar você por meios de pagamento locais.",
+
+  step2Title: "Recebemos suas doações",
+
+  step2Text:
+    "Seus seguidores e apoiadores fazem doações pelos meios de pagamento locais que disponibilizamos. Nós recebemos e registramos as contribuições.",
+
+  step3Title: "Transferimos os valores",
+
+  step3Text:
+    "Consolidamos as doações recebidas e coordenamos uma transferência internacional pelo método previamente acordado com você, descontando a comissão de serviço combinada.",
+
+  contactKicker: "03 / Vamos conversar",
+
+  contactTitle: "Você tem uma comunidade no Peru?",
+
+  contactIntro:
+    "Queremos conhecer seu projeto e explorar uma possível parceria.",
+
+  contactPanelTitle: "Vamos nos conectar!",
+
+  contactPanelText:
+    "Conte sobre seu projeto em nosso formulário de contato.",
+
+  contactButton: "Entre em contato →",
+
+  footerLine:
+    "Conectando criadores internacionais ao Peru."
+}
+
+};
+
+/* CAMBIO DE IDIOMA */
+
+function setLang(lang) {
+
+  const selected = translations[lang] ? lang : "es";
+  const t = translations[selected];
+
+  document.documentElement.lang = selected;
+
+  document.querySelectorAll("[data-i]").forEach(el => {
+
+    const key = el.dataset.i;
+
+    if (t[key] !== undefined) {
+      el.textContent = t[key];
+    }
+
+  });
+
+  document.querySelectorAll("[data-html]").forEach(el => {
+
+    const key = el.dataset.html;
+
+    if (t[key] !== undefined) {
+      el.innerHTML = t[key];
+    }
+
+  });
+
+}
+
+/* SELECTOR DE IDIOMAS */
+
+document.getElementById("language").addEventListener(
+  "change",
+  function() {
+    setLang(this.value);
+  }
+);
+
+/* MENÚ MÓVIL */
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", function() {
+
+  const open = mainNav.classList.toggle("open");
+
+  menuToggle.setAttribute(
+    "aria-expanded",
+    String(open)
+  );
+
+  menuToggle.textContent = open ? "✕" : "☰";
+
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+
+  link.addEventListener("click", function() {
+
+    mainNav.classList.remove("open");
+
+    menuToggle.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+    menuToggle.textContent = "☰";
+
+  });
+
+});
+
+/* ANIMACIONES AL DESPLAZARSE */
+
+const animatedElements =
+  document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+  const observer = new IntersectionObserver(
+    entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("visible");
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.08
+    }
+  );
+
+  animatedElements.forEach(el => {
+    observer.observe(el);
+  });
+
+} else {
+
+  animatedElements.forEach(el => {
+    el.classList.add("visible");
+  });
+
+}
+
+/* AÑO AUTOMÁTICO */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* IDIOMA INICIAL */
+
+setLang("es");
+
+</script>
+
+</body>
+</html>
